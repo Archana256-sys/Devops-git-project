@@ -1,0 +1,25 @@
+pipeline{
+    agent any
+
+    stages {
+        stages{"server detailes"}{
+            steps {
+                echo "server detailes"
+            }
+        }
+        stage{"cpu detailes"}{
+            steps {
+                sh "lscpu "
+            }
+        }
+        stage{"memory detailes"}{
+            steps {
+                sh "free -h"
+            }   
+        }
+        stage{"disk detailes"}{
+            steps {
+                sh "df -h"
+            }
+        }
+    }
